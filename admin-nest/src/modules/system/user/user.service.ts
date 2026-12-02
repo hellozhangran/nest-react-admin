@@ -79,11 +79,11 @@ export class UserService {
 
 
     if (query.userName) {
-      entity.andWhere(`user.userName LIKE "%${query.userName}%"`);
+      entity.andWhere('user.userName ILIKE :userName', { userName: `%${query.userName}%` });
     }
 
     if (query.phonenumber) {
-      entity.andWhere(`user.phonenumber LIKE "%${query.phonenumber}%"`);
+      entity.andWhere('user.phonenumber ILIKE :phonenumber', { phonenumber: `%${query.phonenumber}%` });
     }
 
     if (query.status) {

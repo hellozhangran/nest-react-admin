@@ -8,7 +8,7 @@ export class UserEntity extends BaseEntity {
   @PrimaryGeneratedColumn({ type: 'int', name: 'user_id', comment: '用户ID' })
   public userId: number;
 
-  @Column({ type: 'int', name: 'dept_id', default: null, comment: '部门ID' })
+  @Column({ type: 'int', name: 'dept_id', nullable: true, default: null, comment: '部门ID' })
   public deptId: number;
 
   @Column({ type: 'varchar', name: 'user_name', length: 30, nullable: false, comment: '用户账号' })
@@ -46,6 +46,6 @@ export class UserEntity extends BaseEntity {
   @Column({ type: 'varchar', name: 'login_ip', length: 128, default: '', comment: '最后登录IP' })
   public loginIp: string;
 
-  @Column({ type: 'timestamp', name: 'login_date', default: null, comment: '最后登录时间' })
+  @Column({ type: 'timestamp', name: 'login_date', nullable: true, default: null, comment: '最后登录时间' })
   public loginDate: Date;
 }
