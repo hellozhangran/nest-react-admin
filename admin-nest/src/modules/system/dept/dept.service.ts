@@ -46,7 +46,7 @@ export class DeptService {
     entity.where('entity.delFlag = :delFlag', { delFlag: '0' });
 
     if (query.deptName) {
-      entity.andWhere(`entity.deptName LIKE "%${query.deptName}%"`);
+      entity.andWhere('entity.deptName ILIKE :deptName', { deptName: `%${query.deptName}%` });
     }
     if (query.status) {
       entity.andWhere('entity.status = :status', { status: query.status });

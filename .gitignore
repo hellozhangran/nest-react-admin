@@ -2,8 +2,11 @@ node_modules/
 dist/
 build/
 
+.env
 .env.local
+.env.prod
 .env.production
+!.env.example
 
 .DS_Store
 .idea

@@ -24,9 +24,14 @@ export class AuthStrategy extends PassportStrategy(Strategy) {
     } as StrategyOptionsWithoutRequest);
   }
 
-  async validate(payload: { userid: number; iat: Date }) {
-    console.log('auth strategy validate', payload);
-    const user = await this.userRepository.findOne({ where: { userId: payload.userid } });
+  /**
+   * 校验 JWT payload 中的 userId 并加载对应用户
+   */
+  async validate(payload: { userId: number; uuid?: string; iat?: number }) {
+    if (!payload?.userId) {
+      throw new UnauthorizedException('无效的登录凭证，请重新登录');
+    }
+    const user = await this.userRepository.findOne({ where: { userId: payload.userId } });
     if (!user) throw new UnauthorizedException('登录已过期，请重新登录');
     return {
       user: user,
