@@ -1,5 +1,8 @@
 import { registerAs } from '@nestjs/config';
 
+/**
+ * MySQL 数据库配置
+ */
 export default registerAs('mysql', () => ({
   type: 'mysql' as const,
   host: process.env.DB_HOST || 'localhost',
@@ -11,4 +14,8 @@ export default registerAs('mysql', () => ({
   synchronize: process.env.NODE_ENV !== 'production',
   timezone: '+08:00',
   logging: false, // process.env.NODE_ENV !== 'production',
+  // mysql2 >= 3.26 对非 TLS 的 caching_sha2_password 默认禁用公钥拉取，本地开发需显式开启
+  extra: {
+    allowPublicKeyRetrieval: true,
+  },
 }));

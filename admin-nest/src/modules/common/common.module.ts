@@ -1,7 +1,6 @@
 import { Module, Global } from '@nestjs/common';
 import { RedisModule } from './redis/redis.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { RedisClientOptions } from '@songkeys/nestjs-redis';
 import { AuthModule } from './auth/auth.module';
 
 @Global()
