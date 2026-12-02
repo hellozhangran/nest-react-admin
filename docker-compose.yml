@@ -1,21 +1,19 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: nest-react-admin-mysql
+  postgres:
+    image: postgres:16-alpine
+    container_name: nest-react-admin-postgres
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PWD:-12345678}
-      MYSQL_DATABASE: ${DB_DATABASE:-admin-nest}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PWD:-12345678}
+      POSTGRES_DB: ${DB_DATABASE:-admin_nest}
       TZ: Asia/Shanghai
     ports:
-      - "${DB_PORT:-3306}:3306"
+      - "${DB_PORT:-5432}:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_0900_ai_ci
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p12345678"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_DATABASE:-admin_nest}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -36,5 +34,5 @@ services:
       retries: 10
 
 volumes:
-  mysql_data:
+  postgres_data:
   redis_data:

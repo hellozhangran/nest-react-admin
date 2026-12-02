@@ -1,11 +1,21 @@
 import { DynamicModule, Global, Logger, Module, ModuleMetadata } from '@nestjs/common';
 import Redis, { RedisOptions } from 'ioredis';
+import type { RedisModuleConfig } from '@/config/redis.config';
 import { REDIS_CLIENT } from './redis.constants';
 import { RedisService } from './redis.service';
 
+export type RedisModuleOptions = RedisOptions | RedisModuleConfig;
+
 export interface RedisModuleAsyncOptions extends Pick<ModuleMetadata, 'imports'> {
   inject?: any[];
-  useFactory: (...args: any[]) => Promise<RedisOptions> | RedisOptions;
+  useFactory: (...args: any[]) => Promise<RedisModuleOptions> | RedisModuleOptions;
+}
+
+/**
+ * 判断传入配置是否为带 url 的 RedisModuleConfig 结构
+ */
+function isRedisModuleConfig(config: RedisModuleOptions): config is RedisModuleConfig {
+  return typeof config === 'object' && config !== null && 'options' in config;
 }
 
 /**
@@ -19,7 +29,7 @@ export class RedisModule {
   /**
    * 同步注册 Redis 客户端
    */
-  static forRoot(options: RedisOptions, isGlobal = true): DynamicModule {
+  static forRoot(options: RedisModuleOptions, isGlobal = true): DynamicModule {
     return {
       global: isGlobal,
       module: RedisModule,
@@ -58,10 +68,15 @@ export class RedisModule {
   }
 
   /**
-   * 创建并绑定基础日志监听的 ioredis 客户端
+   * 创建并绑定基础日志监听的 ioredis 客户端，兼容 URL 与分散参数两种配置
    */
-  private static createClient(options: RedisOptions): Redis {
-    const client = new Redis(options);
+  private static createClient(config: RedisModuleOptions): Redis {
+    const client = isRedisModuleConfig(config)
+      ? config.url
+        ? new Redis(config.url, config.options)
+        : new Redis(config.options)
+      : new Redis(config);
+
     client.on('ready', () => {
       RedisModule.logger.log('Redis client ready');
     });
