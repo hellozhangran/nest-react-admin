@@ -1,9 +1,10 @@
+import type { Easing } from "motion/react";
 import type { BackgroundType } from "../types";
 
 export const varBgColor = (props?: BackgroundType) => {
 	const colors = props?.colors || ["#19dcea", "#b22cff"];
 	const duration = props?.duration || 5;
-	const ease = props?.ease || "linear";
+	const ease: Easing | Easing[] = props?.ease || "linear";
 
 	return {
 		animate: {
@@ -17,7 +18,7 @@ export const varBgColor = (props?: BackgroundType) => {
 
 export const varBgKenburns = (props?: BackgroundType) => {
 	const duration = props?.duration || 5;
-	const ease = props?.ease || "easeOut";
+	const ease: Easing | Easing[] = props?.ease || "easeOut";
 
 	return {
 		top: {
@@ -62,7 +63,7 @@ export const varBgKenburns = (props?: BackgroundType) => {
 export const varBgPan = (props?: BackgroundType) => {
 	const colors = props?.colors || ["#ee7752", "#e73c7e", "#23a6d5", "#23d5ab"];
 	const duration = props?.duration || 5;
-	const ease = props?.ease || "linear";
+	const ease: Easing | Easing[] = props?.ease || "linear";
 
 	const gradient = (deg: number) => `linear-gradient(${deg}deg, ${colors})`;
 
